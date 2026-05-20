@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <title>Mastermind</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+
+    <link rel="stylesheet" type="text/css" href="styles.css">
+
+    <script src="https://s0.2mdn.net/ads/studio/cached_libs/tweenmax_2.1.2_min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  </head>
+
+  <body>
+
+    <div id="app">
+      <div id="dev-info"></div>
+      <div id="game">
+        <div id="board" style="display: none;">
+          <div id="title-game">MASTERMIND</div>
+          <!-- Mastermind code pegs -->
+          <div id="mastermind">
+            <div id="title-code">SECRET CODE</div>
+            <div id="secret-code">
+              <div class="peg"></div>
+              <div class="peg"></div>
+              <div class="peg"></div>
+              <div class="peg"></div>
+            </div>
+            <div id="cover"></div>
+          </div>
+          
+          <!-- Player area -->
+          <div id="player-area-wrapper">
+            <div id="rows"></div>
+          </div>
+          <button id="submit-button">CHECK</button>
+
+          <div id="settings">
+            <div id="settings-panel" class="panel" style="display: none;">
+              <div id="settings-title">SETTINGS</div>
+              <div id="settings-options">
+                <button id="option-stats" class="option-button">STATS</button>
+                <button id="option-colors" class="option-button">COLORS</button>
+                <button id="option-reset-stats" class="option-button warning">RESET STATS</button>
+              </div>
+            </div>
+            <div id="settings-button"><i class="fa fa-gear"></i></div>
+
+            <!-- stats settings panel -->
+            <div id="option-panel-stats" class="panel option-panel" style="display: none;">
+              <div id="stats" class="panel-content">
+                <label for="stats">Statistics</label>
+                <div id="stats-content">
+                  <p>Games Played: <span id="games-played"></span></p>
+                  <p>Games Won: <span id="games-won"></span></p>
+                  <p>Current Streak: <span id="current-streak"></span></p>
+                  <p>Best Streak: <span id="best-streak"></span></p>
+                </div>
+              </div>
+            </div>
+            <!-- colour settings panel -->
+            <div id="option-panel-colours" class="panel option-panel" style="display: none;">
+              <div id="background" class="panel-content">
+                <label for="color-picker-bg">Choose background color:</label>
+                <input type="color" id="color-picker-bg" name="color-picker-bg" value="#ffffff">
+              </div>
+            </div>
+          </div>
+
+          <div id="popup" style="display: none;">
+            <p id="popup-text"></p>
+            <button id="popup-button-ok">OK</button>
+          </div>
+          
+          <div id="shade" style="display: none;"></div>
+        </div>
+        
+      </div>
+      <div id="message" style="display: none;">
+        <div id="message-title"></div>
+        <div id="message-text"></div>
+        <button id="button-ok">OK</button>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="data-json.js"></script>
+    <script type="text/javascript" src="script.js"></script>
+  </body>
+
+</html>

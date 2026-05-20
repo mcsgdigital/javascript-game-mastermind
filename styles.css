@@ -1,0 +1,437 @@
+*,
+*:after,
+*:before {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  -webkit-transform: translateZ(0) scale(1, 1);
+}
+
+#border-frame {
+  position: absolute;
+  top: 0;
+  width: inherit;
+  height: inherit;
+  /* box-shadow: inset 0 0 0 1px grey; */
+  pointer-events: none;
+}
+
+.red {
+  background: radial-gradient(circle, rgb(252, 154, 154) 0%, rgb(255, 0, 0) 50%, rgb(82, 0, 0) 100%);
+}
+
+.green {
+  background: radial-gradient(circle, rgb(125, 255, 147) 0%, rgb(0, 133, 22) 51%, rgb(0, 74, 12) 100%);
+}
+
+.blue {
+  background: radial-gradient(circle, rgb(173, 173, 255) 0%, rgb(0, 0, 255) 51%, rgb(1, 1, 94) 100%);
+}
+
+.yellow {
+  background: radial-gradient(circle, rgb(255, 255, 212) 0%, rgb(255, 240, 0) 51%, rgb(74, 68, 0) 100%);
+}
+
+.black {
+  background-color: black !important;
+  border: 1px solid black !important;
+}
+
+.white {
+  background-color: white !important;
+  border: 1px solid black !important;
+}
+
+.highlight {
+  color: red !important;
+}
+
+html {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  position: absolute;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
+  color: black;
+  line-height: 1.25;
+  width: 650px;
+  height: 100%;
+  vertical-align: baseline;
+  border: 0;
+  outline: 0;
+  text-align: center;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  padding: 2rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  user-select: none;
+}
+#app #game {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#app #game #board {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  min-height: 550px;
+  border: 1px solid lightgray;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 5px 5px #CCC;
+  background-color: antiquewhite;
+}
+#app #game #board #title-game {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  background-color: black;
+  padding: 0 0.5rem;
+  border-radius: 5px;
+  color: white;
+}
+#app #game #board #mastermind {
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+#app #game #board #mastermind #title-code {
+  position: absolute;
+  z-index: 1;
+  top: 17px;
+  font-size: 0.6rem;
+  margin-bottom: 1rem;
+}
+#app #game #board #mastermind #secret-code {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 30px;
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: inset 0 0 5px grey;
+}
+#app #game #board #mastermind #secret-code .peg {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 5px;
+  background-color: grey; /* Placeholder color */
+}
+#app #game #board #mastermind #cover {
+  position: absolute;
+  width: 150px;
+  height: 30px;
+  background-image: linear-gradient(to bottom right, grey, white);
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 11px 5px rgba(0, 0, 0, 0.6);
+}
+#app #game #board #player-area-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid grey; /* Placeholder border */
+  border-radius: 1rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: inset 0 0 5px grey;
+}
+#app #game #board #player-area-wrapper #rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+#app #game #board #player-area-wrapper #rows .row {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+#app #game #board #player-area-wrapper #rows .row .row-number {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+#app #game #board #player-area-wrapper #rows .row .pegs {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 30px;
+}
+#app #game #board #player-area-wrapper #rows .row .pegs .peg {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin: 5px;
+  background-color: grey; /* Placeholder color */
+}
+#app #game #board #player-area-wrapper #rows .row .feedback {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+}
+#app #game #board #player-area-wrapper #rows .row .feedback .cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 2px;
+  background-color: lightgrey; /* Placeholder color */
+  border: none;
+}
+#app #game #board #submit-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  background-color: green; /* Placeholder color */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#app #game #board #submit-button:hover {
+  background-color: darkgreen; /* Placeholder color */
+}
+#app #game #board #settings {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  background-color: lightgrey; /* Placeholder color */
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 11;
+}
+#app #game #board #settings:hover {
+  background-color: grey; /* Placeholder color */
+}
+#app #game #board #settings #settings-buttons {
+  width: 20px;
+  height: 20px;
+  background-color: cyan; /* Placeholder color */
+}
+#app #game #board #settings #settings-panel {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  width: 200px;
+  height: fit-content;
+  background-color: white;
+  border: 1px solid grey;
+  border-radius: 5px;
+  padding: 10px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  z-index: 12;
+}
+#app #game #board #settings #settings-panel #settings-title {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#app #game #board #settings #settings-panel #settings-options {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 0.5rem;
+}
+#app #game #board #settings #settings-panel #settings-options .option-button {
+  width: 80%;
+  padding: 0.2rem 0;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: blue;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#app #game #board #settings #settings-panel #settings-options .option-button.warning {
+  background-color: red;
+}
+#app #game #board #settings #settings-panel #settings-options .option-button.greyedOut {
+  background-color: grey;
+  cursor: not-allowed;
+}
+#app #game #board #settings #settings-panel #settings-options .option-button:hover {
+  background-color: darkblue;
+}
+#app #game #board #settings #settings-panel #settings-options .option-button:hover.warning {
+  background-color: rgb(255, 183, 0);
+}
+#app #game #board #settings #settings-panel #settings-options .option-button:hover.greyedOut {
+  background-color: rgb(90, 90, 90);
+}
+#app #game #board #settings .option-panel {
+  position: absolute;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: fit-content;
+  gap: 0.5rem;
+  width: 250px;
+  top: 2rem;
+  right: 0;
+  padding: 1rem;
+  border: 1px solid grey;
+  border-radius: 5px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+#app #game #board #settings .option-panel .panel-content label {
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+#app #game #board #settings .option-panel .panel-content input[type=color] {
+  width: 50px;
+  height: 30px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#app #game #board #settings .option-panel .panel-content p {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+#app #game #board #popup {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 80%;
+  margin: auto;
+  padding: 1rem 2rem;
+  height: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 11;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 5px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+#app #game #board #popup p {
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+}
+#app #game #board #popup button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  background-color: green; /* Placeholder color */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#app #game #board #popup button:hover {
+  background-color: darkgreen; /* Placeholder color */
+}
+#app #game #board #shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+#app #message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  border: 1px solid grey;
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+#app #message #message-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+#app #message #message-text {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+#app #message #button-ok {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  background-color: blue; /* Placeholder color */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#app #message #button-ok:hover {
+  background-color: darkblue; /* Placeholder color */
+}
+
+/*# sourceMappingURL=styles.css.map */
